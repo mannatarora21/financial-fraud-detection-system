@@ -1,0 +1,23 @@
+services:
+  database:
+    image: postgres:16-alpine
+    ports: ["127.0.0.1:5432:5432"]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python configure.py}
+      POSTGRES_DB: fraud
+    volumes:
+      - records:/var/lib/postgresql/data
+      - ./Database/schema.sql:/docker-entrypoint-initdb.d/10-ledger.sql:ro
+    healthcheck:
+      test: ["CMD","pg_isready","-h","localhost","-U","postgres","-d","fraud"]
+      interval: 2s
+      retries: 25
+  stream:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:6379:6379"]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 2s
+      retries: 25
+volumes:
+  records:
