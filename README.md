@@ -2,6 +2,8 @@
 
 Type in a payment. It tells you if the payment looks strange, and why.
 
+**Try it:** https://mannatarora21.github.io/financial-fraud-detection-system/
+
 ![The payment checker on a laptop and a phone](docs/fraud-detection.png)
 
 ## What it does
@@ -63,6 +65,12 @@ python -m model.quantize_onnx_model
 ```
 
 The scores are saved in [model/metrics.txt](model/metrics.txt).
+
+## The online demo
+
+GitHub Pages has no server, so the demo runs in your browser. It uses the same Isolation Forest, saved as JSON, and a test checks that it gives the same answers as the Python code. Your payments stay in your browser tab. XGBoost, the database and the API need the full app.
+
+To build it, run `npm run build:demo` inside `frontend`. The files go to `online-demo`. After training again, run `python -m model.export_for_browser` first.
 
 ## The API
 

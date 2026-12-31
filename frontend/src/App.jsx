@@ -50,7 +50,7 @@ export default function App() {
     <>
       <header className="top">
         <a className="brand" href="#check">
-          <img src="/slip.svg" alt="" width="30" height="30" />
+          <img src={import.meta.env.BASE_URL + "slip.svg"} alt="" width="30" height="30" />
           Financial Fraud Detection System
         </a>
         <a href="#passbook">Passbook</a>
@@ -65,7 +65,12 @@ export default function App() {
         <Passbook items={items} offline={offline} onRetry={load} />
       </main>
       <footer>
-        <p>All payments here are made up. This is a student project, not a bank tool.</p>
+        <p>
+          All payments here are made up. This is a student project, not a bank
+          tool.
+          {import.meta.env.MODE === "demo" &&
+            " This online demo keeps your payments only in this browser tab."}
+        </p>
         <a href="https://github.com/mannatarora21">Mannat Arora</a>
       </footer>
     </>
